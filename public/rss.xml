@@ -6,7 +6,18 @@
     <atom:link href="https://leonxm.lovable.app/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Updates, announcements, and station news from LeonXM.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 08:40:30 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 20:17:49 GMT</lastBuildDate>
+    <item>
+      <title>Account Emails Now Have a LeonXM Look</title>
+      <link>https://leonxm.lovable.app/news#leonxm-account-emails</link>
+      <guid isPermaLink="false">leonxm-account-emails</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Account verification and password-reset emails now use custom LeonXM designs and arrive from our own sender address.</description>
+      <enclosure url="https://leonxm.lovable.app/__l5e/assets-v1/1597e8ef-a879-4950-a769-3d5fbed3be39/LeonXM_thumbnail.png" type="image/png"/>
+      <media:content url="https://leonxm.lovable.app/__l5e/assets-v1/1597e8ef-a879-4950-a769-3d5fbed3be39/LeonXM_thumbnail.png" medium="image"/>
+      <media:thumbnail url="https://leonxm.lovable.app/__l5e/assets-v1/1597e8ef-a879-4950-a769-3d5fbed3be39/LeonXM_thumbnail.png"/>
+      <content:encoded><![CDATA[<p><img src="https://leonxm.lovable.app/__l5e/assets-v1/1597e8ef-a879-4950-a769-3d5fbed3be39/LeonXM_thumbnail.png" alt=""/></p><p>The emails LeonXM sends when you create an account or reset your password have had a makeover. Both now use a clear LeonXM design, with a simple explanation of what to do next and one prominent button for verifying your account or choosing a new password.</p><p>These account emails now come from LeonXM &lt;leonxm@itsdefnot.leonfm.se&gt; through Resend. The sender domain is verified, and each message also includes a plain-text version and a copyable link in case the button does not work in your email app.</p><p>If you did not create an account or request a password reset, the message will explain that you can safely ignore it. Listening to LeonXM still does not require an account; accounts are only needed for features such as posting in live chat.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Download, Correct or Delete Your Data Automatically</title>
       <link>https://leonxm.lovable.app/news#account-privacy-controls</link>

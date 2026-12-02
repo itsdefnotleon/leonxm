@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Header } from "@/components/Header";
@@ -25,19 +26,24 @@ export default function Auth() {
     setBusy(true);
     try {
       if (mode === "reset") {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/reset-password`,
+        const { error } = await supabase.functions.invoke("auth-email-hook", {
+          body: {
+            action: "recovery",
+            email,
+            redirectTo: `${window.location.origin}/reset-password`,
+          },
         });
         if (error) throw error;
         toast.success("Check your email for a password reset link.");
         setMode("signin");
       } else if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: window.location.origin,
-            data: { display_name: displayName.trim() || email.split("@")[0] },
+        const { error } = await supabase.functions.invoke("auth-email-hook", {
+          body: {
+            action: "signup",
+            email,
+            password,
+            displayName: displayName.trim(),
+            redirectTo: window.location.origin,
           },
         });
         if (error) throw error;
@@ -48,7 +54,12 @@ export default function Auth() {
         toast.success("Welcome back!");
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong.");
+      if (err instanceof FunctionsHttpError) {
+        const body = await err.context.json().catch(() => null) as { error?: string } | null;
+        toast.error(body?.error || "We could not send that account email. Please try again.");
+      } else {
+        toast.error(err instanceof Error ? err.message : "Something went wrong.");
+      }
     } finally {
       setBusy(false);
     }

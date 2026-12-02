@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      auth_email_rate_limits: {
+        Row: {
+          key_hash: string
+          request_count: number
+          window_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          key_hash: string
+          request_count?: number
+          window_started_at?: string
+        }
+        Update: {
+          key_hash?: string
+          request_count?: number
+          window_started_at?: string
+        }
+        Relationships: []
+      }
       chat_messages: {
         Row: {
           content: string
@@ -257,6 +276,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      consume_auth_email_rate_limit: {
+        Args: { _key_hash: string; _limit: number; _window_seconds: number }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

@@ -11,3 +11,4 @@
 - [x] Replace manual privacy requests with immediate self-service controls and remove moderator tracking.
 - [ ] Verify signed-in export and display-name correction (blocked: preview sign-in unavailable); permanent deletion still needs a disposable account.
 - [x] Show a last-edited date on every news article.
+- [ ] Send branded verification and password-reset emails through Resend; verify templates, deployment and delivery.

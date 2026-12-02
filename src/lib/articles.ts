@@ -25,6 +25,20 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    id: "leonxm-account-emails",
+    title: "Account Emails Now Have a LeonXM Look",
+    date: "December 2, 2026",
+    summary: "Account verification and password-reset emails now use custom LeonXM designs and arrive from our own sender address.",
+    image: defaultThumb.url,
+    serviceUpdate: true,
+    content: `The emails LeonXM sends when you create an account or reset your password have had a makeover. Both now use a clear LeonXM design, with a simple explanation of what to do next and one prominent button for verifying your account or choosing a new password.
+
+These account emails now come from LeonXM <leonxm@itsdefnot.leonfm.se> through Resend. The sender domain is verified, and each message also includes a plain-text version and a copyable link in case the button does not work in your email app.
+
+If you did not create an account or request a password reset, the message will explain that you can safely ignore it. Listening to LeonXM still does not require an account; accounts are only needed for features such as posting in live chat.`,
+    link: { to: "/auth", label: "Sign in or create an account →" },
+  },
+  {
     id: "account-privacy-controls",
     title: "Download, Correct or Delete Your Data Automatically",
     date: "November 15, 2026",

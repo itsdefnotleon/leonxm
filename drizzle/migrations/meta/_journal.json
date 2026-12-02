@@ -43,6 +43,13 @@
       "when": 1794660685185,
       "tag": "0005_add_account_privacy_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796242531108,
+      "tag": "0006_add_auth_email_rate_limits",
+      "breakpoints": true
     }
   ]
 }
