@@ -113,6 +113,9 @@ export default function Auth() {
                 className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-primary"
               />
             )}
+            {mode === "signup" && (
+              <p className="text-xs text-muted-foreground">Use a long, unique password — common or leaked passwords are rejected.</p>
+            )}
             <button
               type="submit"
               disabled={busy}

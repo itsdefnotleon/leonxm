@@ -173,6 +173,12 @@ async function handlePublicRequest(
         return jsonResponse({ ok: true });
       }
       console.error(`Could not prepare ${input.action} email: ${code || "account_error"}`);
+      if (code === "weak_password") {
+        return jsonResponse({ error: "That password is too weak or has appeared in a data leak. Choose a longer, unique password." }, 400);
+      }
+      if (code === "email_address_invalid") {
+        return jsonResponse({ error: "That email address can't be used. Try a different one." }, 400);
+      }
       return jsonResponse({ error: "We could not prepare that account email. Check your details and try again." }, 400);
     }
 
