@@ -25,6 +25,20 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    id: "truckhits-returns-nov-2026",
+    title: "TruckHits Radio Is Back on LeonXM",
+    date: "November 29, 2026",
+    summary: "TruckHits Radio returned to LeonXM on Sunday, 29 November 2026 at 11:00 CET. TruckHits Breakfast with Neuro-sama is on a break until its system is ready.",
+    image: truckHitsThumb.url,
+    serviceUpdate: true,
+    content: `Good news for drivers and TruckHits fans: TruckHits Radio has been back on LeonXM since Sunday, 29 November 2026 at 11:00 CET (10:00 UK time).
+
+The stream is playing again, so you can tune in from the channel list as usual. Thank you for your patience while the station was away.
+
+One change for now: the morning programme, TruckHits Breakfast with Neuro-sama, is taking a break. The system that runs the show isn't ready yet, so the breakfast slot is paused until it is. We'll share an update here as soon as the programme is ready to return.`,
+    link: { to: "/channel/1", label: "Listen to TruckHits Radio →" },
+  },
+  {
     id: "leonxm-account-emails",
     title: "Account Emails Now Have a LeonXM Look",
     date: "December 2, 2026",
