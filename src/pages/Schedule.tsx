@@ -8,6 +8,9 @@ import { useModerator } from "@/hooks/use-moderator";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
+import { StationCalendar } from "@/components/StationCalendar";
+import { Button } from "@/components/ui/button";
+import { TRUCKHITS_STATION_ID } from "@/lib/truckhits-schedule";
 import { scheduleWeek, scheduleApiForDay, entriesStartingOnDay } from "@/lib/schedule-week";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -32,10 +35,11 @@ export default function Schedule() {
 
   const live = useQuery({
     queryKey: ["live-schedule-week", station.data?.schedule_api, new Date().toDateString()],
-    enabled: !!station.data?.schedule_api,
+    enabled: id !== TRUCKHITS_STATION_ID && !!station.data?.schedule_api,
     refetchInterval: 300_000,
     queryFn: async (): Promise<LiveEntry[]> => {
-      const api = station.data!.schedule_api!;
+      const api = station.data?.schedule_api;
+      if (!api) return [];
       const days = await Promise.all(
         scheduleWeek(new Date()).map(async (d) => {
           const r = await fetch(scheduleApiForDay(api, d));
@@ -78,11 +82,13 @@ export default function Schedule() {
         </Link>
         <h1 className="text-4xl font-bold text-foreground tracking-tight mb-8">{name} Schedule</h1>
 
-        {(shows.data ?? []).length > 0 && (
+        {id === TRUCKHITS_STATION_ID && <StationCalendar stationId={id} stationName={name} />}
+
+        {id !== TRUCKHITS_STATION_ID && (shows.data ?? []).length > 0 && (
           <section className="mb-10">
             <h2 className="text-lg font-bold text-foreground mb-3">Weekly shows</h2>
             <div className="space-y-2">
-              {shows.data!.map((s) => (
+              {(shows.data ?? []).map((s) => (
                 <div key={s.id} className="flex items-center gap-3 rounded-xl border border-border bg-card/60 p-3">
                   <span className="w-28 text-xs font-semibold text-primary">{DAYS[s.day_of_week]}</span>
                   <span className="w-28 text-xs text-muted-foreground">{s.start_time.slice(0, 5)}–{s.end_time.slice(0, 5)}</span>
@@ -97,7 +103,7 @@ export default function Schedule() {
           </section>
         )}
 
-        {station.data?.schedule_api && (
+        {id !== TRUCKHITS_STATION_ID && station.data?.schedule_api && (
           <section className="mb-10">
             <h2 className="text-lg font-bold text-foreground mb-3">Coming up</h2>
             {live.isLoading && <p className="text-sm text-muted-foreground">Loading schedule…</p>}
@@ -119,12 +125,12 @@ export default function Schedule() {
           </section>
         )}
 
-        {!station.data?.schedule_api && (shows.data ?? []).length === 0 && !shows.isLoading && (
+        {id !== TRUCKHITS_STATION_ID && !station.data?.schedule_api && (shows.data ?? []).length === 0 && !shows.isLoading && (
           <p className="text-sm text-muted-foreground">No schedule yet — this station plays around the clock.</p>
         )}
 
         {isMod && (
-          <section className="rounded-xl border border-border bg-card/60 p-4 space-y-3">
+          <section className="mt-8 rounded-xl border border-border bg-card/60 p-4 space-y-3">
             <h2 className="text-sm font-bold text-foreground">Add a show</h2>
             <div className="grid gap-2 sm:grid-cols-2">
               <input className={input} placeholder="Show name" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
@@ -137,9 +143,9 @@ export default function Schedule() {
                 <input type="time" className={`${input} flex-1`} value={form.end_time} onChange={(e) => setForm({ ...form, end_time: e.target.value })} />
               </div>
             </div>
-            <button onClick={add} className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
+            <Button onClick={add}>
               <Plus className="w-4 h-4" /> Add show
-            </button>
+            </Button>
           </section>
         )}
       </main>

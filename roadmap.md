@@ -1,4 +1,7 @@
 # Tasks
+- [x] Add verified TruckHits schedule details and breakfast-break notice to both schedule views.
+- [x] Read confirmed programme times from https://truckhits.lovable.app/schedule and apply them to the weekly schedule.
+- [x] Move station updates above News articles and exclude Swarm news/notices from News only.
 - [x] Replace monthly station calendar with seven daily tabs.
 - [x] Verify station schedules and request publication.
 - [x] Require versioned policy acceptance before service access and verify persistence and blocking.

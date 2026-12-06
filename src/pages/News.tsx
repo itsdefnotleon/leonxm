@@ -95,6 +95,10 @@ export default function News() {
           <p className="text-muted-foreground">The latest from LeonXM</p>
         </div>
 
+        <section className="mb-10" aria-label="Latest station updates">
+          <StationNews station="ilikeradio" limit={5} title="Latest station updates" />
+        </section>
+
         <div className="space-y-6">
           {sortedArticles.map((article) => {
             const isNew = !isRead(article.id);
@@ -187,13 +191,6 @@ export default function News() {
           })}
         </div>
 
-        <section className="mt-14">
-          <h2 className="text-2xl font-bold tracking-tight mb-2">From our stations</h2>
-          <p className="text-muted-foreground mb-6">
-            Automatically pulled from ilikeRadio and Swarm Radio's own newsrooms.
-          </p>
-          <StationNews limit={5} title="Latest station updates" />
-        </section>
       </main>
 
       <Footer />

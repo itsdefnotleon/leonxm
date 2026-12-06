@@ -6,7 +6,18 @@
     <atom:link href="https://leonxm.lovable.app/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Updates, announcements, and station news from LeonXM.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 08:33:23 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 11:55:07 GMT</lastBuildDate>
+    <item>
+      <title>TruckHits Schedule and Station News Update</title>
+      <link>https://leonxm.lovable.app/news#truckhits-weekly-schedule-and-news-update</link>
+      <guid isPermaLink="false">truckhits-weekly-schedule-and-news-update</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>TruckHits’ confirmed weekly lineup is now listed, with AutoDJ breakfast cover and Neuro-sama’s break clearly noted. Latest station updates now appear at the top of News.</description>
+      <enclosure url="https://leonxm.lovable.app/__l5e/assets-v1/1661abfa-642b-4bed-b393-646013dec7a6/TruckHits_Radio_thumbnail.png" type="image/png"/>
+      <media:content url="https://leonxm.lovable.app/__l5e/assets-v1/1661abfa-642b-4bed-b393-646013dec7a6/TruckHits_Radio_thumbnail.png" medium="image"/>
+      <media:thumbnail url="https://leonxm.lovable.app/__l5e/assets-v1/1661abfa-642b-4bed-b393-646013dec7a6/TruckHits_Radio_thumbnail.png"/>
+      <content:encoded><![CDATA[<p><img src="https://leonxm.lovable.app/__l5e/assets-v1/1661abfa-642b-4bed-b393-646013dec7a6/TruckHits_Radio_thumbnail.png" alt=""/></p><p>TruckHits Radio’s channel and dedicated schedule page now share a seven-day schedule based on the confirmed lineup at truckhits.lovable.app/schedule, checked on 6 December 2026. The station returned on Sunday, 29 November 2026 at 11:00 CET (10:00 UTC).</p><p>TruckHits Breakfast with Neuro-sama remains on break until its system is ready. The official schedule lists AutoDJ covering weekday breakfast from 05:00 to 10:00. TruckHits at Work follows from 10:00 to 18:00 on weekdays, TruckHits Weekend runs from 05:00 to 18:00 on Saturday and Sunday, and TruckHits Ultimate Party airs on Friday from 18:00 to midnight. TruckHits All Night fills the published overnight and other evening slots. These are the station’s CET/CEST times (Europe/Stockholm); LeonXM converts them to your local timezone. Breakfast listings clearly identify AutoDJ cover rather than suggesting Neuro-sama has returned.</p><p>On the News page, Latest station updates now sits directly below the heading and subheading, ahead of LeonXM articles. This section currently shows ilikeRadio updates only. Swarm Radio’s archived Caster.FM news and Important Notice remain on its channel page, but no longer appear in this section of News.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Account Emails Now Have a LeonXM Look</title>
       <link>https://leonxm.lovable.app/news#leonxm-account-emails</link>

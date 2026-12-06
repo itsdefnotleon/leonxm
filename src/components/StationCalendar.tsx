@@ -3,10 +3,11 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { scheduleWeek, scheduleApiForDay, entriesStartingOnDay } from "@/lib/schedule-week";
+import { isActiveScheduleEntry, stationScheduleApi, truckHitsScheduleWeek, TRUCKHITS_STATION_ID, TRUCKHITS_SCHEDULE_SOURCE } from "@/lib/truckhits-schedule";
 
 interface LiveEntry { id: number; title: string; start: string; end: string; is_now: boolean }
 interface Show { id: string; title: string; host: string | null; day_of_week: number; start_time: string; end_time: string }
-interface Item { key: string; title: string; host?: string | null; start: Date; end: Date; isNow: boolean }
+interface Item { key: string; title: string; host?: string | null; notice?: string; start: Date; end: Date; isNow: boolean }
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
@@ -23,7 +24,7 @@ export function StationCalendar({ stationId, stationName }: { stationId: number;
     queryKey: ["station-schedule-api", stationId],
     queryFn: async () => (await supabase.from("stations").select("schedule_api").eq("id", stationId).maybeSingle()).data,
   });
-  const api = station.data?.schedule_api;
+  const api = stationScheduleApi(stationId, station.data?.schedule_api);
   const live = useQuery({
     queryKey: ["live-schedule-week", api, todayKey],
     enabled: !!api,
@@ -50,13 +51,14 @@ export function StationCalendar({ stationId, stationName }: { stationId: number;
   const byDay = useMemo(() => {
     const map = new Map<string, Item[]>();
     const add = (it: Item) => {
+      if (!isActiveScheduleEntry(stationId, it.title, it.start, it.host)) return;
       const k = dayKey(it.start);
       const list = map.get(k) ?? [];
       if (!list.some((x) => x.start.getTime() === it.start.getTime())) list.push(it);
       map.set(k, list);
     };
     (live.data ?? []).forEach((e) =>
-      add({ key: `l${e.id}-${e.start}`, title: e.title, start: new Date(e.start), end: new Date(e.end), isNow: e.is_now }),
+      add({ key: `l${e.id}-${e.start}`, title: e.title, start: new Date(e.start), end: new Date(e.end), isNow: Date.now() >= Date.parse(e.start) && Date.now() < Date.parse(e.end) }),
     );
     for (const date of week) {
       (shows.data ?? []).filter((s) => s.day_of_week === date.getDay()).forEach((s) => {
@@ -68,9 +70,12 @@ export function StationCalendar({ stationId, stationName }: { stationId: number;
         add({ key: `s${s.id}-${dayKey(date)}`, title: s.title, host: s.host, start, end, isNow: Date.now() >= +start && Date.now() < +end });
       });
     }
+    if (stationId === TRUCKHITS_STATION_ID) {
+      truckHitsScheduleWeek(week).forEach((slot) => add({ ...slot, isNow: Date.now() >= +slot.start && Date.now() < +slot.end }));
+    }
     map.forEach((l) => l.sort((a, b) => +a.start - +b.start));
     return map;
-  }, [live.data, shows.data, week]);
+  }, [live.data, shows.data, week, stationId]);
 
   const selectedItems = byDay.get(dayKey(selected)) ?? [];
 
@@ -102,6 +107,14 @@ export function StationCalendar({ stationId, stationName }: { stationId: number;
         <p className="text-xs text-muted-foreground">Times shown in your local timezone</p>
       </div>
 
+      {stationId === TRUCKHITS_STATION_ID && (
+        <div className="mb-5 space-y-2 border-l-2 border-primary pl-4 text-sm text-muted-foreground">
+          <p>TruckHits Radio returned on Sunday, 29 November 2026 at 11:00 CET (10:00 UTC).</p>
+          <p>TruckHits Breakfast with Neuro-sama is on break until its system is ready. AutoDJ covers the weekday breakfast slot.</p>
+          <p className="text-xs">Based on the <a href={TRUCKHITS_SCHEDULE_SOURCE} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">official TruckHits schedule</a>, checked 6 December 2026. Original times are CET/CEST (Europe/Stockholm), converted to your local timezone.</p>
+        </div>
+      )}
+
       <div role="tablist" aria-label="Schedule days" className="grid grid-cols-7 gap-1 sm:gap-2 mb-6 max-w-xl">{week.map(dayButton)}</div>
 
         <div role="tabpanel" id={`schedule-day-${stationId}`}>
@@ -111,7 +124,7 @@ export function StationCalendar({ stationId, stationName }: { stationId: number;
           {(live.isLoading || shows.isLoading) && <p className="text-sm text-muted-foreground">Loading schedule…</p>}
           {(live.isError || shows.isError) && <p className="text-sm text-muted-foreground">The schedule is unavailable right now.</p>}
           {!live.isLoading && !shows.isLoading && !live.isError && !shows.isError && selectedItems.length === 0 && (
-            <p className="text-sm text-muted-foreground">No scheduled shows listed for this day.</p>
+            <p className="text-sm text-muted-foreground">{stationId === TRUCKHITS_STATION_ID ? "No confirmed programme times have been published for this day." : "No scheduled shows listed for this day."}</p>
           )}
           <ul className="space-y-2">
             {selectedItems.map((it) => (
@@ -123,6 +136,7 @@ export function StationCalendar({ stationId, stationName }: { stationId: number;
                 <p className="text-xs text-muted-foreground mt-0.5">
                   {fmt(it.start)} – {fmt(it.end)}{it.host ? ` · ${it.host}` : ""}
                 </p>
+                {it.notice && <p className="mt-1 text-xs text-primary">{it.notice}</p>}
               </li>
             ))}
           </ul>

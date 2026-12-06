@@ -25,6 +25,20 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    id: "truckhits-weekly-schedule-and-news-update",
+    title: "TruckHits Schedule and Station News Update",
+    date: "December 6, 2026",
+    summary: "TruckHits’ confirmed weekly lineup is now listed, with AutoDJ breakfast cover and Neuro-sama’s break clearly noted. Latest station updates now appear at the top of News.",
+    image: truckHitsThumb.url,
+    serviceUpdate: true,
+    content: `TruckHits Radio’s channel and dedicated schedule page now share a seven-day schedule based on the confirmed lineup at truckhits.lovable.app/schedule, checked on 6 December 2026. The station returned on Sunday, 29 November 2026 at 11:00 CET (10:00 UTC).
+
+TruckHits Breakfast with Neuro-sama remains on break until its system is ready. The official schedule lists AutoDJ covering weekday breakfast from 05:00 to 10:00. TruckHits at Work follows from 10:00 to 18:00 on weekdays, TruckHits Weekend runs from 05:00 to 18:00 on Saturday and Sunday, and TruckHits Ultimate Party airs on Friday from 18:00 to midnight. TruckHits All Night fills the published overnight and other evening slots. These are the station’s CET/CEST times (Europe/Stockholm); LeonXM converts them to your local timezone. Breakfast listings clearly identify AutoDJ cover rather than suggesting Neuro-sama has returned.
+
+On the News page, Latest station updates now sits directly below the heading and subheading, ahead of LeonXM articles. This section currently shows ilikeRadio updates only. Swarm Radio’s archived Caster.FM news and Important Notice remain on its channel page, but no longer appear in this section of News.`,
+    link: { to: "/channel/1/schedule", label: "View the TruckHits weekly schedule →" },
+  },
+  {
     id: "truckhits-returns-nov-2026",
     title: "TruckHits Radio Is Back on LeonXM",
     date: "November 29, 2026",
