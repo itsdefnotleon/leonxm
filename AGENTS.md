@@ -1,4 +1,5 @@
 # Architecture rules
+- Keep the hidden video page unlinked from navigation and sitemaps, with noindex metadata; serve its uploaded media through an asset pointer.
 - StationCalendar presents a rolling seven-day schedule using the station's live feed and recurring station_shows; keep date generation in the tested schedule-week helper to handle month and year boundaries.
 - Keep the source-verified TruckHits lineup, Stockholm-time conversion and programme eligibility in the tested truckhits-schedule module shared by both schedule views; distinguish AutoDJ cover from the paused presenter show.
 - Keep policy content and revision identifiers in the shared legal-policies module; change POLICY_VERSION whenever either policy changes so stale browser acceptance cannot unlock the app.

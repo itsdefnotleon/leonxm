@@ -22,6 +22,7 @@ import Auth from "./pages/Auth.tsx";
 import Moderator from "./pages/Moderator.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
 import Account from "./pages/Account.tsx";
+import HiddenVideo from "./pages/HiddenVideo.tsx";
 import { PolicyAcceptanceGate } from "@/components/PolicyAcceptanceGate";
 
 const queryClient = new QueryClient();
@@ -76,6 +77,7 @@ const App = () => {
               <Route path="/auth" element={<Auth />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/account" element={<Account />} />
+              <Route path="/v/7c2f9a6e4b81" element={<HiddenVideo />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
